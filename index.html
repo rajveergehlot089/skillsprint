@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillSprint Learning App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="topic-rail" aria-label="Learning topics">
+        <div class="brand">
+          <span class="brand-mark">SS</span>
+          <div>
+            <strong>SkillSprint</strong>
+            <span>Beginner path</span>
+          </div>
+        </div>
+
+        <div class="score-strip" aria-label="Progress summary">
+          <div>
+            <span class="metric-label">XP</span>
+            <strong id="xpValue">0</strong>
+          </div>
+          <div>
+            <span class="metric-label">Level</span>
+            <strong id="levelValue">1</strong>
+          </div>
+          <div>
+            <span class="metric-label">Streak</span>
+            <strong id="streakValue">0</strong>
+          </div>
+        </div>
+
+        <label class="field-label" for="topicSearch">Find topic</label>
+        <input id="topicSearch" class="search-input" type="search" placeholder="HTML, DSA, Git..." />
+
+        <div class="topic-groups" id="topicList"></div>
+      </aside>
+
+      <main class="lesson-area">
+        <section class="lesson-header">
+          <div>
+            <p class="eyebrow">What do you want to learn today?</p>
+            <h1 id="lessonTitle">HTML + CSS Beginner</h1>
+          </div>
+          <div class="control-bar" aria-label="Lesson actions">
+            <button class="action-btn" type="button" data-action="start"><span>&gt;</span>[Start]</button>
+            <button class="action-btn" type="button" data-action="next"><span>&gt;&gt;</span>[Next]</button>
+            <button class="action-btn" type="button" data-action="quiz"><span>?</span>[Quiz]</button>
+            <button class="action-btn" type="button" data-action="practice"><span>#</span>[Practice]</button>
+            <button class="action-btn" type="button" data-action="revise"><span>R</span>[Revise]</button>
+          </div>
+        </section>
+
+        <section class="lesson-panel" id="lessonPanel" aria-live="polite"></section>
+      </main>
+
+      <aside class="status-panel" aria-label="Learning status">
+        <section class="progress-box">
+          <div class="section-title-row">
+            <h2>Progress</h2>
+            <span id="progressValue">0%</span>
+          </div>
+          <div class="progress-track">
+            <span id="progressBar"></span>
+          </div>
+          <p class="empty-note">Difficulty: <strong id="difficultyValue">Beginner</strong></p>
+        </section>
+
+        <section class="skill-map">
+          <h2>Skill Map</h2>
+          <div class="map-grid" id="skillMap"></div>
+        </section>
+
+        <section class="weak-box">
+          <h2>Weak Areas</h2>
+          <ul id="weakList"></ul>
+        </section>
+
+        <section class="recall-box">
+          <h2>Recall</h2>
+          <p id="recallPrompt">Complete a lesson to unlock review.</p>
+        </section>
+      </aside>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
